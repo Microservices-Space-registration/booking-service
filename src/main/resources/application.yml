@@ -1,0 +1,29 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: booking-service
+  datasource:
+    url: ${BOOKING_DB_URL:jdbc:postgresql://postgres:5432/bookingdb}
+    username: ${BOOKING_DB_USER:booking}
+    password: ${BOOKING_DB_PASSWORD} # obligatoria: sin valor por defecto
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # el esquema lo crea Flyway
+  mvc:
+    problemdetails:
+      enabled: true
+
+# Cliente de resource-service (contrato §3.6): tiempos cortos para que un espacio caído no cuelgue la reserva.
+resource-service:
+  url: ${RESOURCE_SERVICE_URL:http://resource-service:8082}
+  connect-timeout: ${RESOURCE_CONNECT_TIMEOUT:1s}
+  read-timeout: ${RESOURCE_READ_TIMEOUT:2s}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
