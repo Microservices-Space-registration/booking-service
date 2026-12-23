@@ -77,7 +77,7 @@ class SlotRulesTest {
             assertThatThrownBy(() -> validate("2026-01-19T10:15", "2026-01-19T11:00"))
                     .hasMessage("El inicio y el fin deben ser múltiplos de 30 minutos");
             assertThatThrownBy(() -> validate("2026-01-19T08:00", "2026-01-19T16:30"))
-                    .hasMessage("La duración debe estar entre 30 minutos y 8 horas");
+                    .hasMessage("La duración máxima es de 8 horas");
             assertThatThrownBy(() -> validate("2026-01-19T23:00", "2026-01-20T00:30"))
                     .hasMessageContaining("mismo día");
         }

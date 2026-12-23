@@ -227,13 +227,13 @@ class QuoteControllerTest {
         @Test
         void unaFranjaInvalidaEs422ConElIdDeLaRegla() throws Exception {
             when(service.quote(any(), any(), any(), any()))
-                    .thenThrow(new BusinessRuleException("RN-BKG-01", "La duración debe estar entre 30 minutos y 8 horas"));
+                    .thenThrow(new BusinessRuleException("RN-BKG-01", "La duración máxima es de 8 horas"));
 
             perform(quote(SPACE_ID, "2026-01-17T15:00:00Z", "2026-01-18T15:00:00Z"))
                     .andExpect(status().isUnprocessableEntity())
                     .andExpect(content().contentTypeCompatibleWith(PROBLEM))
                     .andExpect(jsonPath("$.rule").value("RN-BKG-01"))
-                    .andExpect(jsonPath("$.detail").value("La duración debe estar entre 30 minutos y 8 horas"));
+                    .andExpect(jsonPath("$.detail").value("La duración máxima es de 8 horas"));
         }
 
         @Test

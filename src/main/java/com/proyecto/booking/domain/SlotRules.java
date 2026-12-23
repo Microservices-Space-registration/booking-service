@@ -8,7 +8,6 @@ import java.time.ZonedDateTime;
 /** Reglas puras de la franja pedida (sin Spring ni base de datos). Todas fallan con {@link BusinessRuleException}. */
 public final class SlotRules {
 
-    public static final Duration MIN_DURATION = Duration.ofMinutes(30);
     public static final Duration MAX_DURATION = Duration.ofHours(8);
     private static final int GRID_MINUTES = 30;
 
@@ -26,9 +25,9 @@ public final class SlotRules {
         if (!onGrid(startsAt, zone) || !onGrid(endsAt, zone)) {
             throw rule("RN-BKG-01", "El inicio y el fin deben ser múltiplos de 30 minutos");
         }
-        Duration duration = Duration.between(startsAt, endsAt);
-        if (duration.compareTo(MIN_DURATION) < 0 || duration.compareTo(MAX_DURATION) > 0) {
-            throw rule("RN-BKG-01", "La duración debe estar entre 30 minutos y 8 horas");
+        // con ambos extremos en múltiplos de 30 minutos y fin > inicio, la duración mínima de 30 minutos se cumple sola
+        if (Duration.between(startsAt, endsAt).compareTo(MAX_DURATION) > 0) {
+            throw rule("RN-BKG-01", "La duración máxima es de 8 horas");
         }
         // el fin es exclusivo: terminar justo a medianoche sigue siendo el mismo día
         if (!startsAt.atZone(zone).toLocalDate().equals(endsAt.atZone(zone).minusNanos(1).toLocalDate())) {
